@@ -8,6 +8,11 @@ First time setup instruction:
 
 Just put this code somewhere in your functions.php file:
 
-`require_once ('admin/index.php'); // Theme Options`
+```
+/**
+* SMOF
+*/
+require_once ('admin/index.php'); // Theme Options
+```
 
 That's it!
