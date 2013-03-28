@@ -8,15 +8,19 @@ So I assume that you have updated admin folder and replaced all files with lates
 *  Open Notepad++ and go to `Search -> Find in files...`(or press `Ctrl+Shift+F`)
 
 **Step 2:** 
-*  Find what: $data
-*  Replace with: $smof_data
-*  Filters: *.*
-*  Check In all sub-folders
-*  Search mode: Normal
+*  Find what: `$data`
+*  Replace with: `$smof_data`
+*  Filters: `*.*`
+*  Check `In all sub-folders`
+*  Search mode: `Normal`
+*  Press: `Replace in Files`(you can also first press `Find all` to see what exactly are you going to replace)
 
 **Step 3:**
 *  This may take a while, please be pattient.
-*  When is done it will ask to press OK. Do this. 
+*  When is done it will ask to press `OK`. Do this. 
 *  That's all.
+
+**Screenshots:**
+*  Replace: http://i.imgur.com/OWOX0t5.jpg
 
 Good luck.
