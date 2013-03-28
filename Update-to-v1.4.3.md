@@ -11,6 +11,7 @@ So I assume that you have updated admin folder and replaced all files with lates
 *  Find what: `$data`
 *  Replace with: `$smof_data`
 *  Filters: `*.*`
+*  Directory: link to your theme(should be in your computer of course)
 *  Check `In all sub-folders`
 *  Search mode: `Normal`
 *  Press: `Replace in Files`(you can also first press `Find all` to see what exactly are you going to replace)
