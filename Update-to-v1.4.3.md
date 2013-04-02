@@ -1,6 +1,6 @@
 Since version 1.4.3 global variable `$data` becomes `$smof_data`. This is done just to prevent conflicts bewteen Options framework and potential plugins that can use this variable also.
 
-To update the code in your theme you must replace this variable in your theme, also. If you know how to replace a word in multiple file is OK, go and do that, search for `$data` and replace it with `$smof_data` and everything should work now. But, if don't know how to do this Read what's next to see how easy is it. I will show how to do this in Notepad++, but a such function should be available in any other html editor.
+To update the code in your theme you must replace this variable in your theme, also. If you know how to replace a word in multiple files at once is OK, go and do that, search for `$data` and replace it with `$smof_data` and everything should work now. But, if don't know how to do this Read what's next to see how easy is it. _**I will show how to do this in Notepad++, but a such function should be available in any other html editor.**_
 
 So I assume that you have updated admin folder and replaced all files with latest from Github and now you're ready to update the theme:
 
