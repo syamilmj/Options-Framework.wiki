@@ -39,4 +39,13 @@ if($data['switch_id'] == '1') { ?>
 // Here goes to your option
 <?php } ?>
 ```
+
+Using Typography
+```
+<?php global $name; $name = get_option(OPTIONS); ?> 
+Font-family: <?php echo $name['unique_id']['face']?>
+Font-size: <?php echo $name['unique_id']['size']?>
+Color: <?php echo $name['unique_id']['color']?> 
+Font-weight: <?php echo $name['unique_id']['style']?>
+```
 ***
