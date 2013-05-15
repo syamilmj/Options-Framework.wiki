@@ -13,8 +13,30 @@ Just put this code somewhere in your functions.php file:
 require_once ('admin/index.php'); // Theme Options
 ```
 
-That's it!
+Using Themes Option:
 
+First use this code to top of header.php
+```
+<?php global $data; ?>
+```
+
+Use Text/Textarea/Media/Color Field Like this code
+```
+<?php echo $data['unique_id']; ?>
+```
+
+Use If Statement
+```
+<?php if($data['unique_id']) { ?>
+<?php echo $data['unique_id']; ?>
+<?php } ?>
+```
+
+Use Checkbox/Switch Option
+```
+<?php
+if($data['switch_id'] == '1') { ?>
+// Here goes to your option
+<?php } ?>
+```
 ***
-
-Options field
