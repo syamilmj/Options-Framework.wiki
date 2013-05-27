@@ -17,25 +17,25 @@ Using Themes Option:
 
 First use this code to top of header.php
 ```
-<?php global $data; ?>
+<?php global $smof_data; ?>
 ```
 
 Use Text/Textarea/Media/Color Field Like this code
 ```
-<?php echo $data['unique_id']; ?>
+<?php echo $smof_data['unique_id']; ?>
 ```
 
 Use If Statement
 ```
-<?php if($data['unique_id']) { ?>
-<?php echo $data['unique_id']; ?>
+<?php if($smof_data['unique_id']) { ?>
+<?php echo $smof_data['unique_id']; ?>
 <?php } ?>
 ```
 
 Use Checkbox/Switch Option
 ```
 <?php
-if($data['switch_id'] == '1') { ?>
+if($smof_data['switch_id'] == '1') { ?>
 // Here goes to your option
 <?php } ?>
 ```
