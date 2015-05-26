@@ -6,7 +6,7 @@ Open your functions.php file. This file can be found in wp-content/themes/YOURTH
 
 Somewhere inside your functions file you will find a code that looks like the one below. It's ok if yours is slightly different then mine.
 
-`if( !function_exists("wp_bootstrap_theme_styles") ) {  
+``if( !function_exists("wp_bootstrap_theme_styles") ) {  
     function wp_bootstrap_theme_styles() { 
         // This is the compiled css file from LESS - this means you compile the LESS file locally and put it in the appropriate directory if you want to make any changes to the master bootstrap.css.
         wp_register_style( 'wpbs', get_template_directory_uri() . '/library/dist/css/styles.f6413c85.min.css', array(), '1.0', 'all' );
@@ -16,9 +16,9 @@ Somewhere inside your functions file you will find a code that looks like the on
         wp_register_style( 'wpbs-style', get_stylesheet_directory_uri() . '/style.css', array(), '1.0', 'all' );
         wp_enqueue_style( 'wpbs-style' );
 		
+     }
     }
-}
-add_action( 'wp_enqueue_scripts', 'wp_bootstrap_theme_styles' );`
+   add_action( 'wp_enqueue_scripts', 'wp_bootstrap_theme_styles' );``
 
 We want to add the following two lines of code into this function right before the closing } }.
 
