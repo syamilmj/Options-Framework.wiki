@@ -1,12 +1,13 @@
-In this tutorial I am going to show you how to create a dynamic stylesheet to use for SMOF. The reason for a dynamic stylesheet is that it will allow you to echo out variables for different design options. 
+In this tutorial I am going to show you how to create the dynamic stylesheet to use in SMOF. The dynamic stylesheet will allow your end user to specify a style such as color and the style will show up in the frontend.
 
-**Step 1**
+##  Step 1
 
-Open your functions.php file. This file can be found in wp-content/themes/YOURTHEME.
+You will need to open up your themes functions.php file and edit it. The file is located in wp-content/themes/YOURTHEMENAME.
 
-Somewhere inside your functions file you will find a code that looks like the one below. It's ok if yours is slightly different then mine.
+Look for a code similar to the one below:
 
-``if( !function_exists("wp_bootstrap_theme_styles") ) {  
+<pre><code>
+if( !function_exists("wp_bootstrap_theme_styles") ) {  
     function wp_bootstrap_theme_styles() { 
         // This is the compiled css file from LESS - this means you compile the LESS file locally and put it in the appropriate directory if you want to make any changes to the master bootstrap.css.
         wp_register_style( 'wpbs', get_template_directory_uri() . '/library/dist/css/styles.f6413c85.min.css', array(), '1.0', 'all' );
@@ -18,16 +19,20 @@ Somewhere inside your functions file you will find a code that looks like the on
 		
      }
     }
-   add_action( 'wp_enqueue_scripts', 'wp_bootstrap_theme_styles' );``
+   add_action( 'wp_enqueue_scripts', 'wp_bootstrap_theme_styles' );</code></pre>
 
-We want to add the following two lines of code into this function right before the closing } }.
+It is okay if yours looks just a little different then mine. Every theme is different.
 
-`wp_register_style( 'dy_custom', get_bloginfo( 'url' ) . '/?my-custom-content=css', '1.0', 'all' );
-wp_enqueue_style( 'dy_custom' );`
+Next you will want to add the following two lines of code just before the closing } }.
 
-Your function should look like this once your done.
+<pre><code>
+wp_register_style( 'dy_custom', get_bloginfo( 'url' ) . '/?my-custom-content=css', '1.0', 'all' );
+wp_enqueue_style( 'dy_custom' );</code></pre>
 
-`if( !function_exists("wp_bootstrap_theme_styles") ) {  
+Your complete function should now look like this:
+
+<pre><code>
+if( !function_exists("wp_bootstrap_theme_styles") ) {  
     function wp_bootstrap_theme_styles() { 
         // This is the compiled css file from LESS - this means you compile the LESS file locally and put it in the appropriate directory if you want to make any changes to the master bootstrap.css.
         wp_register_style( 'wpbs', get_template_directory_uri() . '/library/dist/css/styles.f6413c85.min.css', array(), '1.0', 'all' );
@@ -41,13 +46,15 @@ Your function should look like this once your done.
 	wp_enqueue_style( 'dy_custom' );
     }
 }
-add_action( 'wp_enqueue_scripts', 'wp_bootstrap_theme_styles' );`
+add_action( 'wp_enqueue_scripts', 'wp_bootstrap_theme_styles' );
+</code></pre>
 
-**Remember that yours may look a little different then mine.**
+Remember that it is okay if yours is just a little different then mine.
 
-After that function you will want to create this following function.
+Next right below that function we will want to add the following code:
 
-`add_action( 'parse_request', 'my_custom_wp_request' );
+<pre><code>
+add_action( 'parse_request', 'my_custom_wp_request' );
 function my_custom_wp_request( $wp ) {
     if (
         !empty( $_GET['my-custom-content'] )
@@ -58,11 +65,13 @@ function my_custom_wp_request( $wp ) {
         require dirname( __FILE__ ) . '/custom.php';
         exit;
     }
-}`
+}
+</code></pre>
 
-Now your file should look something like this:
+It should now look like this:
 
-`if( !function_exists("wp_bootstrap_theme_styles") ) {  
+<pre><code>
+if( !function_exists("wp_bootstrap_theme_styles") ) {  
     function wp_bootstrap_theme_styles() { 
         // This is the compiled css file from LESS - this means you compile the LESS file locally and put it in the appropriate directory if you want to make any changes to the master bootstrap.css.
         wp_register_style( 'wpbs', get_template_directory_uri() . '/library/dist/css/styles.f6413c85.min.css', array(), '1.0', 'all' );
@@ -89,17 +98,17 @@ function my_custom_wp_request( $wp ) {
         require dirname( __FILE__ ) . '/custom.php';
         exit;
     }
-}`
+}
+</code></pre>
 
-**Step 2**
+Step 2**
 
-Now that your functions.php file is complete. The only thing left is to create a custom.php file and save it to your root theme. E.g. wp-content/themes/YOURTHEME
+The last thing is to create a file called custom.php and place it inside your root of your theme. Example wp-content/themes/YOURTHEME
 
-Inside your custom.php file all you have to do is code it like a stylesheet and call your smof variables to include them. 
+Inside the custom.php file you can add any style like the example below:
 
-Here is a example:
-
-`.navbar-default{
+<pre><code>
+.navbar-default{
 	background-color:<?php global $smof_data; echo $smof_data['nav_color']; ?>;
 }
 
@@ -110,6 +119,7 @@ Here is a example:
 .navbar-default .navbar-nav>.active>a, .navbar-default .navbar-nav>.active>a:hover, .navbar-default .navbar-nav>.active>a:focus {
 		color:<?php global $smof_data; echo $smof_data['active_font']; ?>;
 		background-color:<?php global $smof_data; echo $smof_data['active_color']; ?>;
-}`
+}
+</code></pre>
 
- 
+Like I said before this will allow the end user to select options in the framework and it will be called by the variable inside the custom.php file. This will overide the existing stylesheets and apply this new style to the theme.
